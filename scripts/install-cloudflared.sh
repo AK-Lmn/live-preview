@@ -41,7 +41,7 @@ dir="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
 mkdir -p "$dir"
 deb="$dir/cloudflared.deb"
 echo "installing cloudflared $version for $machine from $url"
-curl -fsSL --retry 3 --connect-timeout 10 --max-time 120 -o "$deb" "$url"
+curl -fsSL --proto =https --proto-redir =https --retry 3 --connect-timeout 10 --max-time 120 -o "$deb" "$url"
 if ! echo "$expected_sha256  $deb" | sha256sum -c - >/dev/null 2>&1; then
   echo "::error::checksum verification failed for $deb (expected $expected_sha256)" >&2
   exit 1
